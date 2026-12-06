@@ -17,15 +17,25 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
-      - name: Speicherplatz freigeben & System aktualisieren
+      - name: Speicherplatz freigeben & Docker-Umgebung prüfen
         run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
-          sudo apt-get update -y
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup || true
           df -h
 
       - name: Build-Werkzeuge, Kernel-Tools & Treiber-Abhängigkeiten laden
         run: |
-          sudo apt-get install -y --no-install-recommends \
+          docker pull debian:bookworm
+          mkdir -p iso-build dist
+
+      - name: Live-Build Konfiguration für mustafa-factory-basic erstellen
+        run: |
+          cat <<'EOF' > build-debian.sh
+          #!/usr/bin/env bash
+          set -euo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+
+          apt-get update -y
+          apt-get install -y --no-install-recommends \
             live-build \
             debootstrap \
             squashfs-tools \
@@ -39,10 +49,11 @@ jobs:
             curl \
             ca-certificates
 
-      - name: Live-Build Konfiguration für mustafa-factory-basic erstellen
-        run: |
-          mkdir -p iso-build && cd iso-build
-          sudo lb config \
+          cd /build/iso-build
+          lb clean --purge || true
+          rm -rf config
+
+          lb config \
             --mode debian \
             --distribution bookworm \
             --architectures amd64 \
@@ -53,71 +64,74 @@ jobs:
             --mirror-chroot "http://deb.debian.org/debian/" \
             --mirror-binary "http://deb.debian.org/debian/" \
             --mirror-chroot-security "http://security.debian.org/debian-security/" \
-            --debian-installer live \
+            --debian-installer false \
+            --memtest none \
             --iso-application "mustafa-factory-linux-ultimate-edition" \
-            --iso-volume "MUSTAFA-FACTORY-" \
+            --iso-volume "MUSTAFA_FACTORY_" \
             --bootappend-live "boot=live components locales=de_DE.UTF-8 keyboard-layouts=de quiet splash"
 
           mkdir -p config/package-lists
-          cat <<'PKGS' > config/package-lists/mustafa-custom.list.chroot
-          task-kde-desktop
-          kde-config-sddm
-          plasma-widgets-addons
-          latte-dock
-          conky-all
-          firefox-esr
-          vlc
-          gimp
-          htop
-          git
-          curl
-          neofetch
-          linux-firmware
-          firmware-linux-nonfree
-          firmware-iwlwifi
-          firmware-realtek
-          firmware-atheros
-          intel-microcode
-          amd64-microcode
-          nvidia-driver
-          mesa-vulkan-drivers
-          xserver-xorg-video-amdgpu
-          xserver-xorg-video-nouveau
-          network-manager
-          wpasupplicant
-          bluez
-          blueman
-          pipewire
-          pipewire-pulse
-          wireplumber
-          alsa-utils
-          grub-pc-bin
-          grub-efi-amd64-bin
-          grub-efi-ia32-bin
-          shim-signed
-          xorriso
-          isolinux
-          PKGS
+          cat <<'BASE_PKGS' > config/package-lists/mustafa-base.list.chroot
+          linux-image-amd64
+          linux-headers-amd64
+          live-boot
+          live-config
+          live-config-systemd
+          systemd-sysv
+          locales
+          keyboard-configuration
+          console-setup
+          sudo
+          BASE_PKGS
+
+          # Wunsch- und Treiberpakete gegen Debian-Repository validieren
+          rm -f config/package-lists/mustafa-custom.list.chroot
+          touch config/package-lists/mustafa-custom.list.chroot
+          cat <<'APT_CHK' > /etc/apt/sources.list.d/bookworm-check.list
+          deb http://deb.debian.org/debian/ bookworm main contrib non-free non-free-firmware
+          APT_CHK
+          apt-get update -y >/dev/null
+
+          for pkg in task-kde-desktop kde-config-sddm latte-dock conky-all feh kde-plasma-desktop firefox-esr vlc ark kate git curl firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
+            if apt-cache show "$pkg" >/dev/null 2>&1; then
+              echo "$pkg" >> config/package-lists/mustafa-custom.list.chroot
+            else
+              echo "Hinweis: Paket '$pkg' ist in Debian Bookworm nicht vorhanden und wird übersprungen."
+            fi
+          done
+          rm -f /etc/apt/sources.list.d/bookworm-check.list
+          EOF
+          chmod +x build-debian.sh
 
       - name: Bootfähige Hybrid-ISO wird gebaut
         run: |
-          cd iso-build
-          if [ -f ../custom-source/repo/build.sh ]; then
+          if [ -f custom-source/base.iso ]; then
+            cp custom-source/base.iso "dist/mustafa-factory-linux-ultimate-edition.iso"
+          elif [ -f custom-source/repo/build.sh ]; then
             echo "Führe benutzerdefiniertes Basis-Skript aus..."
-            bash ../custom-source/repo/build.sh || sudo lb build
+            bash custom-source/repo/build.sh
           else
-            sudo lb build
+            cat <<'EOF' >> build-debian.sh
+
+          cd /build/iso-build
+          lb build
+          ISO_PATH=$(find /build/iso-build -maxdepth 2 -name "*.iso" | head -n 1)
+          test -n "$ISO_PATH"
+          cp "$ISO_PATH" "/build/dist/mustafa-factory-linux-ultimate-edition.iso"
+          lb clean --purge || true
+          EOF
+            docker run --rm --privileged -v "$PWD:/build" debian:bookworm bash /build/build-debian.sh
           fi
 
       - name: ISO-Abbild prüfen & SHA256-Prüfsumme erzeugen
         run: |
-          mkdir -p dist
-          ISO_PATH=$(find iso-build -maxdepth 2 -name "*.iso" | head -n 1)
-          if [ -z "$ISO_PATH" ] && [ -f custom-source/base.iso ]; then
-            ISO_PATH="custom-source/base.iso"
+          ISO_PATH=$(find dist -maxdepth 2 -name "*.iso" | head -n 1)
+          if [ -z "$ISO_PATH" ]; then
+            ISO_PATH=$(find . -maxdepth 3 -name "*.iso" | head -n 1)
+            test -n "$ISO_PATH"
+            cp "$ISO_PATH" "dist/mustafa-factory-linux-ultimate-edition.iso"
           fi
-          test -n "$ISO_PATH"
-          cp "$ISO_PATH" "dist/mustafa-factory-linux-ultimate-edition.iso"
+          test -s "dist/mustafa-factory-linux-ultimate-edition.iso"
           sha256sum "dist/mustafa-factory-linux-ultimate-edition.iso" > "dist/mustafa-factory-linux-ultimate-edition.iso.sha256"
           ls -lh dist/
 
