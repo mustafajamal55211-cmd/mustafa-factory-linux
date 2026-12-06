@@ -7,9 +7,12 @@ on:
       - '.github/workflows/build-iso.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-iso:
-    name: Linux ISO bauen (mustafa-factory-linux-ultimate-edition)
+    name: Linux ISO bauen (mustafa-factory-linux)
     runs-on: ubuntu-latest
     timeout-minutes: 120
 
@@ -66,11 +69,34 @@ jobs:
             --mirror-chroot-security "http://security.debian.org/debian-security/" \
             --debian-installer false \
             --memtest none \
-            --iso-application "mustafa-factory-linux-ultimate-edition" \
+            --iso-application "mustafa-factory-linux" \
             --iso-volume "MUSTAFA_FACTORY_" \
-            --bootappend-live "boot=live components locales=de_DE.UTF-8 keyboard-layouts=de quiet splash"
+            --bootappend-live "boot=live components username=mustafa hostname=mustafa-linux locales=de_DE.UTF-8 keyboard-layouts=de quiet splash"
 
-          mkdir -p config/package-lists
+          mkdir -p config/package-lists config/includes.chroot/etc config/hooks/live
+          echo "mustafa-linux" > config/includes.chroot/etc/hostname
+
+          # Optionales Benutzer-Wallpaper (funktioniert auch ohne hochgeladenes Bild)
+          if [ -f /build/.github/assets/wallpaper.png ]; then
+            mkdir -p config/includes.chroot/usr/share/backgrounds
+            cp /build/.github/assets/wallpaper.png config/includes.chroot/usr/share/backgrounds/mustafa-wallpaper.png
+            mkdir -p config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+            cat <<'XFCE_BG' > config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+          <?xml version="1.0" encoding="UTF-8"?>
+          <channel name="xfce4-desktop" version="1.0">
+            <property name="backdrop" type="empty">
+              <property name="screen0" type="empty">
+                <property name="monitor0" type="empty">
+                  <property name="workspace0" type="empty">
+                    <property name="last-image" type="string" value="/usr/share/backgrounds/mustafa-wallpaper.png"/>
+                  </property>
+                </property>
+              </property>
+            </property>
+          </channel>
+          XFCE_BG
+          fi
+
           cat <<'BASE_PKGS' > config/package-lists/mustafa-base.list.chroot
           linux-image-amd64
           linux-headers-amd64
@@ -84,7 +110,27 @@ jobs:
           sudo
           BASE_PKGS
 
-          # Wunsch- und Treiberpakete gegen Debian-Repository validieren
+          # Chroot-Hook für Flatpak, Live-Passwort, Calamares & eigenes Post-Install-Skript
+          cat <<'HOOK_EOF' > config/hooks/live/99-mustafa-custom.hook.chroot
+          #!/bin/bash
+          set -e
+          echo "PRETTY_NAME="Mustafa Factory Linux"" >> /etc/os-release || true
+          if command -v flatpak >/dev/null 2>&1; then
+            flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
+          fi
+          if id -u "mustafa" >/dev/null 2>&1; then
+            echo "mustafa:Qasja55nadeem" | chpasswd || true
+          fi
+          if [ -n "" ]; then
+            echo "" | base64 -d > /tmp/user-post.sh
+            chmod +x /tmp/user-post.sh
+            bash /tmp/user-post.sh || true
+            rm -f /tmp/user-post.sh
+          fi
+          HOOK_EOF
+          chmod +x config/hooks/live/99-mustafa-custom.hook.chroot
+
+          # Wunsch-, Desktop- und Treiberpakete gegen Debian-Repository validieren
           rm -f config/package-lists/mustafa-custom.list.chroot
           touch config/package-lists/mustafa-custom.list.chroot
           cat <<'APT_CHK' > /etc/apt/sources.list.d/bookworm-check.list
@@ -92,7 +138,7 @@ jobs:
           APT_CHK
           apt-get update -y >/dev/null
 
-          for pkg in task-kde-desktop kde-config-sddm latte-dock conky-all feh kde-plasma-desktop firefox-esr vlc ark kate git curl firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
+          for pkg in firefox-esr curl git htop task-xfce-desktop lightdm xfce4-terminal calamares calamares-settings-debian flatpak firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
             if apt-cache show "$pkg" >/dev/null 2>&1; then
               echo "$pkg" >> config/package-lists/mustafa-custom.list.chroot
             else
@@ -106,7 +152,7 @@ jobs:
       - name: Bootfähige Hybrid-ISO wird gebaut
         run: |
           if [ -f custom-source/base.iso ]; then
-            cp custom-source/base.iso "dist/mustafa-factory-linux-ultimate-edition.iso"
+            cp custom-source/base.iso "dist/mustafa-factory-linux.iso"
           elif [ -f custom-source/repo/build.sh ]; then
             echo "Führe benutzerdefiniertes Basis-Skript aus..."
             bash custom-source/repo/build.sh
@@ -117,7 +163,7 @@ jobs:
           lb build
           ISO_PATH=$(find /build/iso-build -maxdepth 2 -name "*.iso" | head -n 1)
           test -n "$ISO_PATH"
-          cp "$ISO_PATH" "/build/dist/mustafa-factory-linux-ultimate-edition.iso"
+          cp "$ISO_PATH" "/build/dist/mustafa-factory-linux.iso"
           lb clean --purge || true
           EOF
             docker run --rm --privileged -v "$PWD:/build" debian:bookworm bash /build/build-debian.sh
@@ -129,18 +175,103 @@ jobs:
           if [ -z "$ISO_PATH" ]; then
             ISO_PATH=$(find . -maxdepth 3 -name "*.iso" | head -n 1)
             test -n "$ISO_PATH"
-            cp "$ISO_PATH" "dist/mustafa-factory-linux-ultimate-edition.iso"
+            cp "$ISO_PATH" "dist/mustafa-factory-linux.iso"
           fi
-          test -s "dist/mustafa-factory-linux-ultimate-edition.iso"
-          sha256sum "dist/mustafa-factory-linux-ultimate-edition.iso" > "dist/mustafa-factory-linux-ultimate-edition.iso.sha256"
+          test -s "dist/mustafa-factory-linux.iso"
+          sha256sum "dist/mustafa-factory-linux.iso" > "dist/mustafa-factory-linux.iso.sha256"
           ls -lh dist/
 
       - name: Fertige ISO-Datei als Artifact hochladen
         uses: actions/upload-artifact@v4
         with:
-          name: mustafa-factory-linux-ultimate-edition-iso
+          name: mustafa-factory-linux-iso
           path: |
-            dist/mustafa-factory-linux-ultimate-edition.iso
-            dist/mustafa-factory-linux-ultimate-edition.iso.sha256
+            dist/mustafa-factory-linux.iso
+            dist/mustafa-factory-linux.iso.sha256
           retention-days: 14
           if-no-files-found: error
+
+      - name: QEMU Live-Boot-Test & Screenshot-Aufnahme
+        run: |
+          mkdir -p qemu-out
+          sudo apt-get update -y >/dev/null
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ffmpeg socat >/dev/null
+
+          KVM_ARGS=""
+          MODE_LABEL="Software-Emulation (TCG)"
+          WAIT_BOOT=55
+          if [ -e /dev/kvm ] && [ -r /dev/kvm ] && [ -w /dev/kvm ]; then
+            KVM_ARGS="-enable-kvm -cpu host"
+            MODE_LABEL="Hardware-KVM"
+            WAIT_BOOT=35
+          fi
+
+          ISO_FILE="dist/mustafa-factory-linux.iso"
+          ISO_SIZE=$(du -h "$ISO_FILE" | cut -f1)
+
+          qemu-system-x86_64 $KVM_ARGS \
+            -m 2048 \
+            -smp 2 \
+            -cdrom "$ISO_FILE" \
+            -boot d \
+            -vga std \
+            -display none \
+            -monitor unix:/tmp/qemu-mon.sock,server,nowait \
+            -serial file:qemu-out/qemu-serial.log \
+            -no-reboot \
+            -daemonize \
+            -pidfile /tmp/qemu.pid || true
+
+          sleep 10
+          if [ -S /tmp/qemu-mon.sock ]; then
+            echo "screendump qemu-out/boot-1.ppm" | socat - UNIX-CONNECT:/tmp/qemu-mon.sock >/dev/null 2>&1 || true
+            sleep "$WAIT_BOOT"
+            echo "screendump qemu-out/boot-2.ppm" | socat - UNIX-CONNECT:/tmp/qemu-mon.sock >/dev/null 2>&1 || true
+            echo "quit" | socat - UNIX-CONNECT:/tmp/qemu-mon.sock >/dev/null 2>&1 || true
+          fi
+
+          if [ -f /tmp/qemu.pid ]; then
+            kill "$(cat /tmp/qemu.pid)" >/dev/null 2>&1 || true
+          fi
+
+          [ -f qemu-out/boot-1.ppm ] && ffmpeg -y -i qemu-out/boot-1.ppm qemu-out/boot-bootloader.png >/dev/null 2>&1 || true
+          [ -f qemu-out/boot-2.ppm ] && ffmpeg -y -i qemu-out/boot-2.ppm qemu-out/boot-system.png >/dev/null 2>&1 || true
+          rm -f qemu-out/*.ppm
+
+          {
+            echo "QEMU Live-Boot-Bericht – Mustafa Factory Linux"
+            echo "================================================"
+            echo "Basis-System: mustafa-factory-basic"
+            echo "ISO-Datei: mustafa-factory-linux.iso ($ISO_SIZE)"
+            echo "QEMU-Modus: $MODE_LABEL"
+            echo "Erfasste Screenshots:"
+            ls -lh qemu-out/*.png 2>/dev/null || echo "Keine PNG-Screenshots erzeugt"
+            echo ""
+            echo "Serielle Boot-Ausgabe (Auszug):"
+            tail -n 35 qemu-out/qemu-serial.log 2>/dev/null || echo "Keine serielle Konsolenausgabe vorhanden."
+          } > qemu-out/qemu-bericht.txt
+          ls -lh qemu-out/
+
+      - name: QEMU-Screenshots & Boot-Bericht hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: mustafa-factory-linux-qemu-screenshots
+          path: qemu-out/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Permanentes GitHub Release erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RELEASE_TAG="v$(date -u +%Y.%m.%d)-build-${{ github.run_number }}"
+          FILES=( "dist/mustafa-factory-linux.iso" "dist/mustafa-factory-linux.iso.sha256" )
+          if [ -f qemu-out/boot-system.png ]; then
+            FILES+=( "qemu-out/boot-system.png" )
+          fi
+          if [ -f qemu-out/boot-bootloader.png ]; then
+            FILES+=( "qemu-out/boot-bootloader.png" )
+          fi
+          gh release create "$RELEASE_TAG" "${FILES[@]}" \
+            --title "Mustafa Factory Linux ($RELEASE_TAG)" \
+            --notes "Automatisch gebaut mit **Mustafa Factory Linux Builder** (Basis: mustafa-factory-basic, Desktop: xfce)."
