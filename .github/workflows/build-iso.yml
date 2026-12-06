@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-iso:
-    name: Linux ISO bauen (mustafa-factory-linux-glas-edition)
+    name: Linux ISO bauen (mustafa-ultimate-os)
     runs-on: ubuntu-latest
     timeout-minutes: 120
 
@@ -74,31 +74,31 @@ jobs:
             --mirror-chroot-security "http://security.debian.org/debian-security/" \
             --debian-installer false \
             --memtest none \
-            --iso-application "mustafa-factory-linux-glas-edition" \
-            --iso-volume "MUSTAFA_FACTORY_" \
+            --iso-application "mustafa-ultimate-os" \
+            --iso-volume "MUSTAFA_ULTIMATE" \
             --bootappend-live "boot=live components username=mustafa hostname=mustafa-linux locales=de_DE.UTF-8 keyboard-layouts=de quiet splash"
 
           mkdir -p config/package-lists config/includes.chroot/etc config/hooks/live
           echo "mustafa-linux" > config/includes.chroot/etc/hostname
 
-          # Desktop-Design, Taskleiste (bottom), Farbschema (dark) & Hintergrund einrichten
+          # Desktop-Design, Taskleiste (dock), Farbschema (dark) & Hintergrund einrichten
           mkdir -p "config/includes.chroot/usr/share/backgrounds"
           mkdir -p "config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml"
           mkdir -p "config/includes.chroot/etc/dconf/profile" "config/includes.chroot/etc/dconf/db/local.d"
           mkdir -p "config/includes.chroot/etc/xdg/autostart" "config/includes.chroot/usr/local/bin"
-          echo "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiPgoKICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYWlCZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwNjA5MTEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI2MCUiIHN0b3AtY29sb3I9IiMwYzEzMjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDYwOTExIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJhaUdsb3ciIGN4PSI2NSUiIGN5PSIzNSUiIHI9IjU1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNhODU1ZjciIHN0b3Atb3BhY2l0eT0iMC40MiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNhODU1ZjciIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYWlHbG93MiIgY3g9IjI1JSIgY3k9IjgwJSIgcj0iNDUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2E4NTVmNyIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2E4NTVmNyIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI2FpQmcpIi8+CiAgPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNhaUdsb3cpIi8+CiAgPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNhaUdsb3cyKSIvPgogIDxjaXJjbGUgY3g9Ijk2MCIgY3k9IjQ5MCIgcj0iMTgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhODU1ZjciIHN0cm9rZS1vcGFjaXR5PSIwLjI1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI5NjAiIHk9IjQ5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjU4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZjhmYWZjIiBsZXR0ZXItc3BhY2luZz0iMSI+TXVzdGFmYSBGYWN0b3J5IExpbnV4IEdsYXMtRWRpdGlvbjwvdGV4dD4KICA8dGV4dCB4PSI5NjAiIHk9IjU0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjOTRhM2I4IiBsZXR0ZXItc3BhY2luZz0iMyI+TVVTVEFGQSBGQUNUT1JZIExJTlVYPC90ZXh0Pgo8L3N2Zz4=" | base64 -d > "config/includes.chroot/usr/share/backgrounds/mustafa-wallpaper.svg"
+          echo "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiPgoKICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iODAiIGhlaWdodD0iODAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8cGF0aCBkPSJNIDgwIDAgTCAwIDAgMCA4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utb3BhY2l0eT0iMC4xNiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDwvcGF0dGVybj4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjUwJSIgY3k9IjQ1JSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzNiODJmNiIgc3RvcC1vcGFjaXR5PSIwLjM0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2MDkxMSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSIjMDYwOTExIi8+CiAgPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNncmlkKSIvPgogIDxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8Y2lyY2xlIGN4PSI5NjAiIGN5PSI0OTAiIHI9IjE4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utb3BhY2l0eT0iMC4yNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iOTYwIiB5PSI0OTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1OCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2Y4ZmFmYyIgbGV0dGVyLXNwYWNpbmc9IjEiPk11c3RhZmEgVWx0aW1hdGUgT1M8L3RleHQ+CiAgPHRleHQgeD0iOTYwIiB5PSI1NDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzk0YTNiOCIgbGV0dGVyLXNwYWNpbmc9IjMiPk1VU1RBRkEgRkFDVE9SWSBMSU5VWDwvdGV4dD4KPC9zdmc+" | base64 -d > "config/includes.chroot/usr/share/backgrounds/mustafa-wallpaper.svg"
           if [ -f "/build/.github/assets/wallpaper.png" ]; then
             cp "/build/.github/assets/wallpaper.png" "config/includes.chroot/usr/share/backgrounds/mustafa-wallpaper.png"
           elif command -v rsvg-convert >/dev/null 2>&1; then
             rsvg-convert -w 1920 -h 1080 -o "config/includes.chroot/usr/share/backgrounds/mustafa-wallpaper.png" "config/includes.chroot/usr/share/backgrounds/mustafa-wallpaper.svg"
           fi
           echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGNoYW5uZWwgbmFtZT0ieGZjZTQtZGVza3RvcCIgdmVyc2lvbj0iMS4wIj4KICA8cHJvcGVydHkgbmFtZT0iYmFja2Ryb3AiIHR5cGU9ImVtcHR5Ij4KICAgIDxwcm9wZXJ0eSBuYW1lPSJzY3JlZW4wIiB0eXBlPSJlbXB0eSI+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJtb25pdG9yMCIgdHlwZT0iZW1wdHkiPgogICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJ3b3Jrc3BhY2UwIiB0eXBlPSJlbXB0eSI+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iY29sb3Itc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjAiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJpbWFnZS1zdHlsZSIgdHlwZT0iaW50IiB2YWx1ZT0iNSIvPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9Imxhc3QtaW1hZ2UiIHR5cGU9InN0cmluZyIgdmFsdWU9Ii91c3Ivc2hhcmUvYmFja2dyb3VuZHMvbXVzdGFmYS13YWxscGFwZXIucG5nIi8+CiAgICAgICAgPC9wcm9wZXJ0eT4KICAgICAgICA8cHJvcGVydHkgbmFtZT0id29ya3NwYWNlMSIgdHlwZT0iZW1wdHkiPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9ImNvbG9yLXN0eWxlIiB0eXBlPSJpbnQiIHZhbHVlPSIwIi8+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iaW1hZ2Utc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjUiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJsYXN0LWltYWdlIiB0eXBlPSJzdHJpbmciIHZhbHVlPSIvdXNyL3NoYXJlL2JhY2tncm91bmRzL211c3RhZmEtd2FsbHBhcGVyLnBuZyIvPgogICAgICAgIDwvcHJvcGVydHk+CiAgICAgIDwvcHJvcGVydHk+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJtb25pdG9yVmlydHVhbC0xIiB0eXBlPSJlbXB0eSI+CiAgICAgICAgPHByb3BlcnR5IG5hbWU9IndvcmtzcGFjZTAiIHR5cGU9ImVtcHR5Ij4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJjb2xvci1zdHlsZSIgdHlwZT0iaW50IiB2YWx1ZT0iMCIvPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9ImltYWdlLXN0eWxlIiB0eXBlPSJpbnQiIHZhbHVlPSI1Ii8+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0ibGFzdC1pbWFnZSIgdHlwZT0ic3RyaW5nIiB2YWx1ZT0iL3Vzci9zaGFyZS9iYWNrZ3JvdW5kcy9tdXN0YWZhLXdhbGxwYXBlci5wbmciLz4KICAgICAgICA8L3Byb3BlcnR5PgogICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJ3b3Jrc3BhY2UxIiB0eXBlPSJlbXB0eSI+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iY29sb3Itc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjAiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJpbWFnZS1zdHlsZSIgdHlwZT0iaW50IiB2YWx1ZT0iNSIvPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9Imxhc3QtaW1hZ2UiIHR5cGU9InN0cmluZyIgdmFsdWU9Ii91c3Ivc2hhcmUvYmFja2dyb3VuZHMvbXVzdGFmYS13YWxscGFwZXIucG5nIi8+CiAgICAgICAgPC9wcm9wZXJ0eT4KICAgICAgPC9wcm9wZXJ0eT4KICAgICAgPHByb3BlcnR5IG5hbWU9Im1vbml0b3JWR0EtMSIgdHlwZT0iZW1wdHkiPgogICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJ3b3Jrc3BhY2UwIiB0eXBlPSJlbXB0eSI+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iY29sb3Itc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjAiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJpbWFnZS1zdHlsZSIgdHlwZT0iaW50IiB2YWx1ZT0iNSIvPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9Imxhc3QtaW1hZ2UiIHR5cGU9InN0cmluZyIgdmFsdWU9Ii91c3Ivc2hhcmUvYmFja2dyb3VuZHMvbXVzdGFmYS13YWxscGFwZXIucG5nIi8+CiAgICAgICAgPC9wcm9wZXJ0eT4KICAgICAgICA8cHJvcGVydHkgbmFtZT0id29ya3NwYWNlMSIgdHlwZT0iZW1wdHkiPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9ImNvbG9yLXN0eWxlIiB0eXBlPSJpbnQiIHZhbHVlPSIwIi8+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iaW1hZ2Utc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjUiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJsYXN0LWltYWdlIiB0eXBlPSJzdHJpbmciIHZhbHVlPSIvdXNyL3NoYXJlL2JhY2tncm91bmRzL211c3RhZmEtd2FsbHBhcGVyLnBuZyIvPgogICAgICAgIDwvcHJvcGVydHk+CiAgICAgIDwvcHJvcGVydHk+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJtb25pdG9ySERNSS0xIiB0eXBlPSJlbXB0eSI+CiAgICAgICAgPHByb3BlcnR5IG5hbWU9IndvcmtzcGFjZTAiIHR5cGU9ImVtcHR5Ij4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJjb2xvci1zdHlsZSIgdHlwZT0iaW50IiB2YWx1ZT0iMCIvPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9ImltYWdlLXN0eWxlIiB0eXBlPSJpbnQiIHZhbHVlPSI1Ii8+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0ibGFzdC1pbWFnZSIgdHlwZT0ic3RyaW5nIiB2YWx1ZT0iL3Vzci9zaGFyZS9iYWNrZ3JvdW5kcy9tdXN0YWZhLXdhbGxwYXBlci5wbmciLz4KICAgICAgICA8L3Byb3BlcnR5PgogICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJ3b3Jrc3BhY2UxIiB0eXBlPSJlbXB0eSI+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iY29sb3Itc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjAiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJpbWFnZS1zdHlsZSIgdHlwZT0iaW50IiB2YWx1ZT0iNSIvPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9Imxhc3QtaW1hZ2UiIHR5cGU9InN0cmluZyIgdmFsdWU9Ii91c3Ivc2hhcmUvYmFja2dyb3VuZHMvbXVzdGFmYS13YWxscGFwZXIucG5nIi8+CiAgICAgICAgPC9wcm9wZXJ0eT4KICAgICAgPC9wcm9wZXJ0eT4KICAgICAgPHByb3BlcnR5IG5hbWU9Im1vbml0b3JlRFAtMSIgdHlwZT0iZW1wdHkiPgogICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJ3b3Jrc3BhY2UwIiB0eXBlPSJlbXB0eSI+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iY29sb3Itc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjAiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJpbWFnZS1zdHlsZSIgdHlwZT0iaW50IiB2YWx1ZT0iNSIvPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9Imxhc3QtaW1hZ2UiIHR5cGU9InN0cmluZyIgdmFsdWU9Ii91c3Ivc2hhcmUvYmFja2dyb3VuZHMvbXVzdGFmYS13YWxscGFwZXIucG5nIi8+CiAgICAgICAgPC9wcm9wZXJ0eT4KICAgICAgICA8cHJvcGVydHkgbmFtZT0id29ya3NwYWNlMSIgdHlwZT0iZW1wdHkiPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9ImNvbG9yLXN0eWxlIiB0eXBlPSJpbnQiIHZhbHVlPSIwIi8+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iaW1hZ2Utc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjUiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJsYXN0LWltYWdlIiB0eXBlPSJzdHJpbmciIHZhbHVlPSIvdXNyL3NoYXJlL2JhY2tncm91bmRzL211c3RhZmEtd2FsbHBhcGVyLnBuZyIvPgogICAgICAgIDwvcHJvcGVydHk+CiAgICAgIDwvcHJvcGVydHk+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJtb25pdG9yRFAtMSIgdHlwZT0iZW1wdHkiPgogICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJ3b3Jrc3BhY2UwIiB0eXBlPSJlbXB0eSI+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iY29sb3Itc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjAiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJpbWFnZS1zdHlsZSIgdHlwZT0iaW50IiB2YWx1ZT0iNSIvPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9Imxhc3QtaW1hZ2UiIHR5cGU9InN0cmluZyIgdmFsdWU9Ii91c3Ivc2hhcmUvYmFja2dyb3VuZHMvbXVzdGFmYS13YWxscGFwZXIucG5nIi8+CiAgICAgICAgPC9wcm9wZXJ0eT4KICAgICAgICA8cHJvcGVydHkgbmFtZT0id29ya3NwYWNlMSIgdHlwZT0iZW1wdHkiPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9ImNvbG9yLXN0eWxlIiB0eXBlPSJpbnQiIHZhbHVlPSIwIi8+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iaW1hZ2Utc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjUiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJsYXN0LWltYWdlIiB0eXBlPSJzdHJpbmciIHZhbHVlPSIvdXNyL3NoYXJlL2JhY2tncm91bmRzL211c3RhZmEtd2FsbHBhcGVyLnBuZyIvPgogICAgICAgIDwvcHJvcGVydHk+CiAgICAgIDwvcHJvcGVydHk+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJtb25pdG9yZGVmYXVsdCIgdHlwZT0iZW1wdHkiPgogICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJ3b3Jrc3BhY2UwIiB0eXBlPSJlbXB0eSI+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iY29sb3Itc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjAiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJpbWFnZS1zdHlsZSIgdHlwZT0iaW50IiB2YWx1ZT0iNSIvPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9Imxhc3QtaW1hZ2UiIHR5cGU9InN0cmluZyIgdmFsdWU9Ii91c3Ivc2hhcmUvYmFja2dyb3VuZHMvbXVzdGFmYS13YWxscGFwZXIucG5nIi8+CiAgICAgICAgPC9wcm9wZXJ0eT4KICAgICAgICA8cHJvcGVydHkgbmFtZT0id29ya3NwYWNlMSIgdHlwZT0iZW1wdHkiPgogICAgICAgICAgPHByb3BlcnR5IG5hbWU9ImNvbG9yLXN0eWxlIiB0eXBlPSJpbnQiIHZhbHVlPSIwIi8+CiAgICAgICAgICA8cHJvcGVydHkgbmFtZT0iaW1hZ2Utc3R5bGUiIHR5cGU9ImludCIgdmFsdWU9IjUiLz4KICAgICAgICAgIDxwcm9wZXJ0eSBuYW1lPSJsYXN0LWltYWdlIiB0eXBlPSJzdHJpbmciIHZhbHVlPSIvdXNyL3NoYXJlL2JhY2tncm91bmRzL211c3RhZmEtd2FsbHBhcGVyLnBuZyIvPgogICAgICAgIDwvcHJvcGVydHk+CiAgICAgIDwvcHJvcGVydHk+CiAgICA8L3Byb3BlcnR5PgogIDwvcHJvcGVydHk+CjwvY2hhbm5lbD4=" | base64 -d > "config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml"
-          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGNoYW5uZWwgbmFtZT0ieGZjZTQtcGFuZWwiIHZlcnNpb249IjEuMCI+CiAgPHByb3BlcnR5IG5hbWU9ImNvbmZpZ3ZlciIgdHlwZT0iaW50IiB2YWx1ZT0iMiIvPgogIDxwcm9wZXJ0eSBuYW1lPSJwYW5lbHMiIHR5cGU9ImFycmF5Ij4KICAgIDx2YWx1ZSB0eXBlPSJpbnQiIHZhbHVlPSIxIi8+CiAgICA8cHJvcGVydHkgbmFtZT0iZGFyay1tb2RlIiB0eXBlPSJib29sIiB2YWx1ZT0idHJ1ZSIvPgogICAgPHByb3BlcnR5IG5hbWU9InBhbmVsLTEiIHR5cGU9ImVtcHR5Ij4KICAgICAgPHByb3BlcnR5IG5hbWU9InBvc2l0aW9uIiB0eXBlPSJzdHJpbmciIHZhbHVlPSJwPTg7eD0wO3k9MTAwMCIvPgogICAgICA8cHJvcGVydHkgbmFtZT0ibGVuZ3RoIiB0eXBlPSJkb3VibGUiIHZhbHVlPSIxMDAiLz4KICAgICAgPHByb3BlcnR5IG5hbWU9InBvc2l0aW9uLWxvY2tlZCIgdHlwZT0iYm9vbCIgdmFsdWU9InRydWUiLz4KICAgICAgPHByb3BlcnR5IG5hbWU9Im1vZGUiIHR5cGU9InVpbnQiIHZhbHVlPSIwIi8+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJzaXplIiB0eXBlPSJ1aW50IiB2YWx1ZT0iMzgiLz4KICAgICAgPHByb3BlcnR5IG5hbWU9ImJhY2tncm91bmQtc3R5bGUiIHR5cGU9InVpbnQiIHZhbHVlPSIxIi8+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJiYWNrZ3JvdW5kLWFscGhhIiB0eXBlPSJ1aW50IiB2YWx1ZT0iODgiLz4KICAgICAgPHByb3BlcnR5IG5hbWU9ImJhY2tncm91bmQtcmdiYSIgdHlwZT0iYXJyYXkiPgogICAgICAgIDx2YWx1ZSB0eXBlPSJkb3VibGUiIHZhbHVlPSIwLjA2Ii8+CiAgICAgICAgPHZhbHVlIHR5cGU9ImRvdWJsZSIgdmFsdWU9IjAuMDkiLz4KICAgICAgICA8dmFsdWUgdHlwZT0iZG91YmxlIiB2YWx1ZT0iMC4xNCIvPgogICAgICAgIDx2YWx1ZSB0eXBlPSJkb3VibGUiIHZhbHVlPSIwLjkyIi8+CiAgICAgIDwvcHJvcGVydHk+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJwbHVnaW4taWRzIiB0eXBlPSJhcnJheSI+CiAgICAgICAgPHZhbHVlIHR5cGU9ImludCIgdmFsdWU9IjEiLz4KICAgICAgICA8dmFsdWUgdHlwZT0iaW50IiB2YWx1ZT0iMiIvPgogICAgICAgIDx2YWx1ZSB0eXBlPSJpbnQiIHZhbHVlPSIzIi8+CiAgICAgICAgPHZhbHVlIHR5cGU9ImludCIgdmFsdWU9IjQiLz4KICAgICAgICA8dmFsdWUgdHlwZT0iaW50IiB2YWx1ZT0iNSIvPgogICAgICA8L3Byb3BlcnR5PgogICAgPC9wcm9wZXJ0eT4KCiAgPC9wcm9wZXJ0eT4KICA8cHJvcGVydHkgbmFtZT0icGx1Z2lucyIgdHlwZT0iZW1wdHkiPgogICAgPHByb3BlcnR5IG5hbWU9InBsdWdpbi0xIiB0eXBlPSJzdHJpbmciIHZhbHVlPSJhcHBsaWNhdGlvbnNtZW51Ii8+CiAgICA8cHJvcGVydHkgbmFtZT0icGx1Z2luLTIiIHR5cGU9InN0cmluZyIgdmFsdWU9InRhc2tsaXN0Ij4KICAgICAgPHByb3BlcnR5IG5hbWU9ImZsYXQtYnV0dG9ucyIgdHlwZT0iYm9vbCIgdmFsdWU9InRydWUiLz4KICAgICAgPHByb3BlcnR5IG5hbWU9InNob3ctbGFiZWxzIiB0eXBlPSJib29sIiB2YWx1ZT0idHJ1ZSIvPgogICAgPC9wcm9wZXJ0eT4KICAgIDxwcm9wZXJ0eSBuYW1lPSJwbHVnaW4tMyIgdHlwZT0ic3RyaW5nIiB2YWx1ZT0ic2VwYXJhdG9yIj4KICAgICAgPHByb3BlcnR5IG5hbWU9ImV4cGFuZCIgdHlwZT0iYm9vbCIgdmFsdWU9InRydWUiLz4KICAgICAgPHByb3BlcnR5IG5hbWU9InN0eWxlIiB0eXBlPSJ1aW50IiB2YWx1ZT0iMCIvPgogICAgPC9wcm9wZXJ0eT4KICAgIDxwcm9wZXJ0eSBuYW1lPSJwbHVnaW4tNCIgdHlwZT0ic3RyaW5nIiB2YWx1ZT0ic3lzdHJheSIvPgogICAgPHByb3BlcnR5IG5hbWU9InBsdWdpbi01IiB0eXBlPSJzdHJpbmciIHZhbHVlPSJjbG9jayIvPgoKICA8L3Byb3BlcnR5Pgo8L2NoYW5uZWw+" | base64 -d > "config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
+          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGNoYW5uZWwgbmFtZT0ieGZjZTQtcGFuZWwiIHZlcnNpb249IjEuMCI+CiAgPHByb3BlcnR5IG5hbWU9ImNvbmZpZ3ZlciIgdHlwZT0iaW50IiB2YWx1ZT0iMiIvPgogIDxwcm9wZXJ0eSBuYW1lPSJwYW5lbHMiIHR5cGU9ImFycmF5Ij4KICAgIDx2YWx1ZSB0eXBlPSJpbnQiIHZhbHVlPSIxIi8+CiAgICA8dmFsdWUgdHlwZT0iaW50IiB2YWx1ZT0iMiIvPgogICAgPHByb3BlcnR5IG5hbWU9ImRhcmstbW9kZSIgdHlwZT0iYm9vbCIgdmFsdWU9InRydWUiLz4KICAgIDxwcm9wZXJ0eSBuYW1lPSJwYW5lbC0xIiB0eXBlPSJlbXB0eSI+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJwb3NpdGlvbiIgdHlwZT0ic3RyaW5nIiB2YWx1ZT0icD02O3g9MDt5PTAiLz4KICAgICAgPHByb3BlcnR5IG5hbWU9Imxlbmd0aCIgdHlwZT0iZG91YmxlIiB2YWx1ZT0iMTAwIi8+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJwb3NpdGlvbi1sb2NrZWQiIHR5cGU9ImJvb2wiIHZhbHVlPSJ0cnVlIi8+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJtb2RlIiB0eXBlPSJ1aW50IiB2YWx1ZT0iMCIvPgogICAgICA8cHJvcGVydHkgbmFtZT0ic2l6ZSIgdHlwZT0idWludCIgdmFsdWU9IjI4Ii8+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJiYWNrZ3JvdW5kLXN0eWxlIiB0eXBlPSJ1aW50IiB2YWx1ZT0iMSIvPgogICAgICA8cHJvcGVydHkgbmFtZT0iYmFja2dyb3VuZC1hbHBoYSIgdHlwZT0idWludCIgdmFsdWU9Ijg4Ii8+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJiYWNrZ3JvdW5kLXJnYmEiIHR5cGU9ImFycmF5Ij4KICAgICAgICA8dmFsdWUgdHlwZT0iZG91YmxlIiB2YWx1ZT0iMC4wNiIvPgogICAgICAgIDx2YWx1ZSB0eXBlPSJkb3VibGUiIHZhbHVlPSIwLjA5Ii8+CiAgICAgICAgPHZhbHVlIHR5cGU9ImRvdWJsZSIgdmFsdWU9IjAuMTQiLz4KICAgICAgICA8dmFsdWUgdHlwZT0iZG91YmxlIiB2YWx1ZT0iMC45MiIvPgogICAgICA8L3Byb3BlcnR5PgogICAgICA8cHJvcGVydHkgbmFtZT0icGx1Z2luLWlkcyIgdHlwZT0iYXJyYXkiPgogICAgICAgIDx2YWx1ZSB0eXBlPSJpbnQiIHZhbHVlPSIxIi8+CiAgICAgICAgPHZhbHVlIHR5cGU9ImludCIgdmFsdWU9IjIiLz4KICAgICAgICA8dmFsdWUgdHlwZT0iaW50IiB2YWx1ZT0iMyIvPgogICAgICAgIDx2YWx1ZSB0eXBlPSJpbnQiIHZhbHVlPSI0Ii8+CiAgICAgICAgPHZhbHVlIHR5cGU9ImludCIgdmFsdWU9IjUiLz4KICAgICAgPC9wcm9wZXJ0eT4KICAgIDwvcHJvcGVydHk+CiAgICA8cHJvcGVydHkgbmFtZT0icGFuZWwtMiIgdHlwZT0iZW1wdHkiPgogICAgICA8cHJvcGVydHkgbmFtZT0icG9zaXRpb24iIHR5cGU9InN0cmluZyIgdmFsdWU9InA9MTA7eD0wO3k9MCIvPgogICAgICA8cHJvcGVydHkgbmFtZT0icG9zaXRpb24tbG9ja2VkIiB0eXBlPSJib29sIiB2YWx1ZT0idHJ1ZSIvPgogICAgICA8cHJvcGVydHkgbmFtZT0ibW9kZSIgdHlwZT0idWludCIgdmFsdWU9IjAiLz4KICAgICAgPHByb3BlcnR5IG5hbWU9InNpemUiIHR5cGU9InVpbnQiIHZhbHVlPSI0OCIvPgogICAgICA8cHJvcGVydHkgbmFtZT0ibGVuZ3RoIiB0eXBlPSJkb3VibGUiIHZhbHVlPSIxIi8+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJhdXRvaGlkZS1iZWhhdmlvciIgdHlwZT0idWludCIgdmFsdWU9IjAiLz4KICAgICAgPHByb3BlcnR5IG5hbWU9ImJhY2tncm91bmQtc3R5bGUiIHR5cGU9InVpbnQiIHZhbHVlPSIxIi8+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJiYWNrZ3JvdW5kLXJnYmEiIHR5cGU9ImFycmF5Ij4KICAgICAgICA8dmFsdWUgdHlwZT0iZG91YmxlIiB2YWx1ZT0iMC4wNiIvPgogICAgICAgIDx2YWx1ZSB0eXBlPSJkb3VibGUiIHZhbHVlPSIwLjA5Ii8+CiAgICAgICAgPHZhbHVlIHR5cGU9ImRvdWJsZSIgdmFsdWU9IjAuMTQiLz4KICAgICAgICA8dmFsdWUgdHlwZT0iZG91YmxlIiB2YWx1ZT0iMC45MiIvPgogICAgICA8L3Byb3BlcnR5PgogICAgICA8cHJvcGVydHkgbmFtZT0icGx1Z2luLWlkcyIgdHlwZT0iYXJyYXkiPgogICAgICAgIDx2YWx1ZSB0eXBlPSJpbnQiIHZhbHVlPSIxMCIvPgogICAgICAgIDx2YWx1ZSB0eXBlPSJpbnQiIHZhbHVlPSIxMSIvPgogICAgICA8L3Byb3BlcnR5PgogICAgPC9wcm9wZXJ0eT4KICA8L3Byb3BlcnR5PgogIDxwcm9wZXJ0eSBuYW1lPSJwbHVnaW5zIiB0eXBlPSJlbXB0eSI+CiAgICA8cHJvcGVydHkgbmFtZT0icGx1Z2luLTEiIHR5cGU9InN0cmluZyIgdmFsdWU9ImFwcGxpY2F0aW9uc21lbnUiLz4KICAgIDxwcm9wZXJ0eSBuYW1lPSJwbHVnaW4tMiIgdHlwZT0ic3RyaW5nIiB2YWx1ZT0idGFza2xpc3QiPgogICAgICA8cHJvcGVydHkgbmFtZT0iZmxhdC1idXR0b25zIiB0eXBlPSJib29sIiB2YWx1ZT0idHJ1ZSIvPgogICAgICA8cHJvcGVydHkgbmFtZT0ic2hvdy1sYWJlbHMiIHR5cGU9ImJvb2wiIHZhbHVlPSJ0cnVlIi8+CiAgICA8L3Byb3BlcnR5PgogICAgPHByb3BlcnR5IG5hbWU9InBsdWdpbi0zIiB0eXBlPSJzdHJpbmciIHZhbHVlPSJzZXBhcmF0b3IiPgogICAgICA8cHJvcGVydHkgbmFtZT0iZXhwYW5kIiB0eXBlPSJib29sIiB2YWx1ZT0idHJ1ZSIvPgogICAgICA8cHJvcGVydHkgbmFtZT0ic3R5bGUiIHR5cGU9InVpbnQiIHZhbHVlPSIwIi8+CiAgICA8L3Byb3BlcnR5PgogICAgPHByb3BlcnR5IG5hbWU9InBsdWdpbi00IiB0eXBlPSJzdHJpbmciIHZhbHVlPSJzeXN0cmF5Ii8+CiAgICA8cHJvcGVydHkgbmFtZT0icGx1Z2luLTUiIHR5cGU9InN0cmluZyIgdmFsdWU9ImNsb2NrIi8+CiAgICA8cHJvcGVydHkgbmFtZT0icGx1Z2luLTEwIiB0eXBlPSJzdHJpbmciIHZhbHVlPSJhcHBsaWNhdGlvbnNtZW51Ii8+CiAgICA8cHJvcGVydHkgbmFtZT0icGx1Z2luLTExIiB0eXBlPSJzdHJpbmciIHZhbHVlPSJ0YXNrbGlzdCI+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJmbGF0LWJ1dHRvbnMiIHR5cGU9ImJvb2wiIHZhbHVlPSJ0cnVlIi8+CiAgICAgIDxwcm9wZXJ0eSBuYW1lPSJzaG93LWxhYmVscyIgdHlwZT0iYm9vbCIgdmFsdWU9ImZhbHNlIi8+CiAgICA8L3Byb3BlcnR5PgogIDwvcHJvcGVydHk+CjwvY2hhbm5lbD4=" | base64 -d > "config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
           echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGNoYW5uZWwgbmFtZT0ieHNldHRpbmdzIiB2ZXJzaW9uPSIxLjAiPgogIDxwcm9wZXJ0eSBuYW1lPSJOZXQiIHR5cGU9ImVtcHR5Ij4KICAgIDxwcm9wZXJ0eSBuYW1lPSJUaGVtZU5hbWUiIHR5cGU9InN0cmluZyIgdmFsdWU9IkFkd2FpdGEtZGFyayIvPgogICAgPHByb3BlcnR5IG5hbWU9Ikljb25UaGVtZU5hbWUiIHR5cGU9InN0cmluZyIgdmFsdWU9IkFkd2FpdGEiLz4KICA8L3Byb3BlcnR5Pgo8L2NoYW5uZWw+" | base64 -d > "config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml"
-          echo "W0dlbmVyYWxdCkFjY2VudENvbG9yPTE2OCw4NSwyNDcKQ29sb3JTY2hlbWU9QnJlZXplRGFyawoKW0tERV0KTG9va0FuZEZlZWxQYWNrYWdlPW9yZy5rZGUuYnJlZXplZGFyay5kZXNrdG9wCg==" | base64 -d > "config/includes.chroot/etc/skel/.config/kdeglobals"
+          echo "W0dlbmVyYWxdCkFjY2VudENvbG9yPTU5LDEzMCwyNDYKQ29sb3JTY2hlbWU9QnJlZXplRGFyawoKW0tERV0KTG9va0FuZEZlZWxQYWNrYWdlPW9yZy5rZGUuYnJlZXplZGFyay5kZXNrdG9wCg==" | base64 -d > "config/includes.chroot/etc/skel/.config/kdeglobals"
           echo "dXNlci1kYjp1c2VyCnN5c3RlbS1kYjpsb2NhbAo=" | base64 -d > "config/includes.chroot/etc/dconf/profile/user"
-          echo "W29yZy9nbm9tZS9kZXNrdG9wL2JhY2tncm91bmRdCnBpY3R1cmUtdXJpPSdmaWxlOi8vL3Vzci9zaGFyZS9iYWNrZ3JvdW5kcy9tdXN0YWZhLXdhbGxwYXBlci5wbmcnCnBpY3R1cmUtdXJpLWRhcms9J2ZpbGU6Ly8vdXNyL3NoYXJlL2JhY2tncm91bmRzL211c3RhZmEtd2FsbHBhcGVyLnBuZycKcGljdHVyZS1vcHRpb25zPSd6b29tJwoKW29yZy9nbm9tZS9kZXNrdG9wL2ludGVyZmFjZV0KY29sb3Itc2NoZW1lPSdwcmVmZXItZGFyaycKZ3RrLXRoZW1lPSdBZHdhaXRhLWRhcmsnCgpbb3JnL2dub21lL3NoZWxsL2V4dGVuc2lvbnMvZGFzaC10by1kb2NrXQpkb2NrLXBvc2l0aW9uPSdCT1RUT00nCmV4dGVuZC1oZWlnaHQ9dHJ1ZQpkb2NrLWZpeGVkPXRydWUK" | base64 -d > "config/includes.chroot/etc/dconf/db/local.d/00-mustafa-branding"
-          echo "IyEvdXNyL2Jpbi9lbnYgYmFzaApzbGVlcCAyCldBTExQQVBFUj0iL3Vzci9zaGFyZS9iYWNrZ3JvdW5kcy9tdXN0YWZhLXdhbGxwYXBlci5wbmciCgojIFhGQ0UgTGl2ZSBSdW50aW1lIEFucGFzc3VuZyAoYWxsZSBNb25pdG9yZSwgVGhlbWUgJiBUYXNrbGVpc3RlKQppZiBjb21tYW5kIC12IHhmY29uZi1xdWVyeSA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICB4ZmNvbmYtcXVlcnkgLWMgeHNldHRpbmdzIC1wIC9OZXQvVGhlbWVOYW1lIC1zICJBZHdhaXRhLWRhcmsiID4vZGV2L251bGwgMj4mMSB8fCB0cnVlCiAgeGZjb25mLXF1ZXJ5IC1jIHhmY2U0LXBhbmVsIC1wIC9wYW5lbHMvcGFuZWwtMS9wb3NpdGlvbiAtbiAtdCBzdHJpbmcgLXMgInA9ODt4PTA7eT0xMDAwIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIHhmY29uZi1xdWVyeSAtYyB4ZmNlNC1wYW5lbCAtcCAvcGFuZWxzL3BhbmVsLTEvbW9kZSAtbiAtdCB1aW50IC1zICIwIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIGZvciBwcm9wIGluICQoeGZjb25mLXF1ZXJ5IC1jIHhmY2U0LWRlc2t0b3AgLWwgMj4vZGV2L251bGwgfCBncmVwICJsYXN0LWltYWdlIiB8fCB0cnVlKTsgZG8KICAgIHhmY29uZi1xdWVyeSAtYyB4ZmNlNC1kZXNrdG9wIC1wICIkcHJvcCIgLXMgIiRXQUxMUEFQRVIiID4vZGV2L251bGwgMj4mMSB8fCB0cnVlCiAgZG9uZQpmaQoKIyBLREUgUGxhc21hIExpdmUgUnVudGltZSBBbnBhc3N1bmcKaWYgY29tbWFuZCAtdiBwbGFzbWEtYXBwbHktd2FsbHBhcGVyaW1hZ2UgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCiAgcGxhc21hLWFwcGx5LXdhbGxwYXBlcmltYWdlICIkV0FMTFBBUEVSIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQpmaQppZiBjb21tYW5kIC12IHFkYnVzID4vZGV2L251bGwgMj4mMTsgdGhlbgogIHFkYnVzIG9yZy5rZGUucGxhc21hc2hlbGwgL1BsYXNtYVNoZWxsIG9yZy5rZGUuUGxhc21hU2hlbGwuZXZhbHVhdGVTY3JpcHQgIgogICAgdmFyIGFsbFBhbmVscyA9IHBhbmVscygpOwogICAgZm9yICh2YXIgaSA9IDA7IGkgPCBhbGxQYW5lbHMubGVuZ3RoOyBpKyspIHsKICAgICAgYWxsUGFuZWxzW2ldLmxvY2F0aW9uID0gJ2JvdHRvbSc7CiAgICAgIGFsbFBhbmVsc1tpXS5mbG9hdGluZyA9IGZhbHNlOwogICAgfQogICAgdmFyIGFsbERlc2t0b3BzID0gZGVza3RvcHMoKTsKICAgIGZvciAodmFyIGQgPSAwOyBkIDwgYWxsRGVza3RvcHMubGVuZ3RoOyBkKyspIHsKICAgICAgYWxsRGVza3RvcHNbZF0ud2FsbHBhcGVyUGx1Z2luID0gJ29yZy5rZGUuaW1hZ2UnOwogICAgICBhbGxEZXNrdG9wc1tkXS5jdXJyZW50Q29uZmlnR3JvdXAgPSBBcnJheSgnV2FsbHBhcGVyJywgJ29yZy5rZGUuaW1hZ2UnLCAnR2VuZXJhbCcpOwogICAgICBhbGxEZXNrdG9wc1tkXS53cml0ZUNvbmZpZygnSW1hZ2UnLCAnZmlsZTovLycgKyAnJFdBTExQQVBFUicpOwogICAgfQogICIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKZmkKCiMgR05PTUUgTGl2ZSBSdW50aW1lIEFucGFzc3VuZwppZiBjb21tYW5kIC12IGdzZXR0aW5ncyA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICBnc2V0dGluZ3Mgc2V0IG9yZy5nbm9tZS5kZXNrdG9wLmJhY2tncm91bmQgcGljdHVyZS11cmkgImZpbGU6Ly8kV0FMTFBBUEVSIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIGdzZXR0aW5ncyBzZXQgb3JnLmdub21lLmRlc2t0b3AuYmFja2dyb3VuZCBwaWN0dXJlLXVyaS1kYXJrICJmaWxlOi8vJFdBTExQQVBFUiIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKICBnc2V0dGluZ3Mgc2V0IG9yZy5nbm9tZS5kZXNrdG9wLmludGVyZmFjZSBjb2xvci1zY2hlbWUgInByZWZlci1kYXJrIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIGdzZXR0aW5ncyBzZXQgb3JnLmdub21lLnNoZWxsLmV4dGVuc2lvbnMuZGFzaC10by1kb2NrIGRvY2stcG9zaXRpb24gIkJPVFRPTSIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKZmkK" | base64 -d > "config/includes.chroot/usr/local/bin/mustafa-apply-desktop.sh"
+          echo "W29yZy9nbm9tZS9kZXNrdG9wL2JhY2tncm91bmRdCnBpY3R1cmUtdXJpPSdmaWxlOi8vL3Vzci9zaGFyZS9iYWNrZ3JvdW5kcy9tdXN0YWZhLXdhbGxwYXBlci5wbmcnCnBpY3R1cmUtdXJpLWRhcms9J2ZpbGU6Ly8vdXNyL3NoYXJlL2JhY2tncm91bmRzL211c3RhZmEtd2FsbHBhcGVyLnBuZycKcGljdHVyZS1vcHRpb25zPSd6b29tJwoKW29yZy9nbm9tZS9kZXNrdG9wL2ludGVyZmFjZV0KY29sb3Itc2NoZW1lPSdwcmVmZXItZGFyaycKZ3RrLXRoZW1lPSdBZHdhaXRhLWRhcmsnCgpbb3JnL2dub21lL3NoZWxsL2V4dGVuc2lvbnMvZGFzaC10by1kb2NrXQpkb2NrLXBvc2l0aW9uPSdCT1RUT00nCmV4dGVuZC1oZWlnaHQ9ZmFsc2UKZG9jay1maXhlZD10cnVlCg==" | base64 -d > "config/includes.chroot/etc/dconf/db/local.d/00-mustafa-branding"
+          echo "IyEvdXNyL2Jpbi9lbnYgYmFzaApzbGVlcCAyCldBTExQQVBFUj0iL3Vzci9zaGFyZS9iYWNrZ3JvdW5kcy9tdXN0YWZhLXdhbGxwYXBlci5wbmciCgojIFhGQ0UgTGl2ZSBSdW50aW1lIEFucGFzc3VuZyAoYWxsZSBNb25pdG9yZSwgVGhlbWUgJiBUYXNrbGVpc3RlKQppZiBjb21tYW5kIC12IHhmY29uZi1xdWVyeSA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICB4ZmNvbmYtcXVlcnkgLWMgeHNldHRpbmdzIC1wIC9OZXQvVGhlbWVOYW1lIC1zICJBZHdhaXRhLWRhcmsiID4vZGV2L251bGwgMj4mMSB8fCB0cnVlCiAgeGZjb25mLXF1ZXJ5IC1jIHhmY2U0LXBhbmVsIC1wIC9wYW5lbHMvcGFuZWwtMS9wb3NpdGlvbiAtbiAtdCBzdHJpbmcgLXMgInA9Njt4PTA7eT0wIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIHhmY29uZi1xdWVyeSAtYyB4ZmNlNC1wYW5lbCAtcCAvcGFuZWxzL3BhbmVsLTEvbW9kZSAtbiAtdCB1aW50IC1zICIwIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIGZvciBwcm9wIGluICQoeGZjb25mLXF1ZXJ5IC1jIHhmY2U0LWRlc2t0b3AgLWwgMj4vZGV2L251bGwgfCBncmVwICJsYXN0LWltYWdlIiB8fCB0cnVlKTsgZG8KICAgIHhmY29uZi1xdWVyeSAtYyB4ZmNlNC1kZXNrdG9wIC1wICIkcHJvcCIgLXMgIiRXQUxMUEFQRVIiID4vZGV2L251bGwgMj4mMSB8fCB0cnVlCiAgZG9uZQpmaQoKIyBLREUgUGxhc21hIExpdmUgUnVudGltZSBBbnBhc3N1bmcKaWYgY29tbWFuZCAtdiBwbGFzbWEtYXBwbHktd2FsbHBhcGVyaW1hZ2UgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCiAgcGxhc21hLWFwcGx5LXdhbGxwYXBlcmltYWdlICIkV0FMTFBBUEVSIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQpmaQppZiBjb21tYW5kIC12IHFkYnVzID4vZGV2L251bGwgMj4mMTsgdGhlbgogIHFkYnVzIG9yZy5rZGUucGxhc21hc2hlbGwgL1BsYXNtYVNoZWxsIG9yZy5rZGUuUGxhc21hU2hlbGwuZXZhbHVhdGVTY3JpcHQgIgogICAgdmFyIGFsbFBhbmVscyA9IHBhbmVscygpOwogICAgZm9yICh2YXIgaSA9IDA7IGkgPCBhbGxQYW5lbHMubGVuZ3RoOyBpKyspIHsKICAgICAgYWxsUGFuZWxzW2ldLmxvY2F0aW9uID0gJ2JvdHRvbSc7CiAgICAgIGFsbFBhbmVsc1tpXS5mbG9hdGluZyA9IHRydWU7CiAgICB9CiAgICB2YXIgYWxsRGVza3RvcHMgPSBkZXNrdG9wcygpOwogICAgZm9yICh2YXIgZCA9IDA7IGQgPCBhbGxEZXNrdG9wcy5sZW5ndGg7IGQrKykgewogICAgICBhbGxEZXNrdG9wc1tkXS53YWxscGFwZXJQbHVnaW4gPSAnb3JnLmtkZS5pbWFnZSc7CiAgICAgIGFsbERlc2t0b3BzW2RdLmN1cnJlbnRDb25maWdHcm91cCA9IEFycmF5KCdXYWxscGFwZXInLCAnb3JnLmtkZS5pbWFnZScsICdHZW5lcmFsJyk7CiAgICAgIGFsbERlc2t0b3BzW2RdLndyaXRlQ29uZmlnKCdJbWFnZScsICdmaWxlOi8vJyArICckV0FMTFBBUEVSJyk7CiAgICB9CiAgIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQpmaQoKIyBHTk9NRSBMaXZlIFJ1bnRpbWUgQW5wYXNzdW5nCmlmIGNvbW1hbmQgLXYgZ3NldHRpbmdzID4vZGV2L251bGwgMj4mMTsgdGhlbgogIGdzZXR0aW5ncyBzZXQgb3JnLmdub21lLmRlc2t0b3AuYmFja2dyb3VuZCBwaWN0dXJlLXVyaSAiZmlsZTovLyRXQUxMUEFQRVIiID4vZGV2L251bGwgMj4mMSB8fCB0cnVlCiAgZ3NldHRpbmdzIHNldCBvcmcuZ25vbWUuZGVza3RvcC5iYWNrZ3JvdW5kIHBpY3R1cmUtdXJpLWRhcmsgImZpbGU6Ly8kV0FMTFBBUEVSIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIGdzZXR0aW5ncyBzZXQgb3JnLmdub21lLmRlc2t0b3AuaW50ZXJmYWNlIGNvbG9yLXNjaGVtZSAicHJlZmVyLWRhcmsiID4vZGV2L251bGwgMj4mMSB8fCB0cnVlCiAgZ3NldHRpbmdzIHNldCBvcmcuZ25vbWUuc2hlbGwuZXh0ZW5zaW9ucy5kYXNoLXRvLWRvY2sgZG9jay1wb3NpdGlvbiAiQk9UVE9NIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQpmaQo=" | base64 -d > "config/includes.chroot/usr/local/bin/mustafa-apply-desktop.sh"
           chmod +x "config/includes.chroot/usr/local/bin/mustafa-apply-desktop.sh"
           echo "W0Rlc2t0b3AgRW50cnldClR5cGU9QXBwbGljYXRpb24KTmFtZT1NdXN0YWZhIERlc2t0b3AgRGVzaWduCkV4ZWM9L3Vzci9sb2NhbC9iaW4vbXVzdGFmYS1hcHBseS1kZXNrdG9wLnNoCk9ubHlTaG93SW49WEZDRTtLREU7R05PTUU7Ck5vRGlzcGxheT10cnVlCg==" | base64 -d > "config/includes.chroot/etc/xdg/autostart/mustafa-desktop-setup.desktop"
 
@@ -120,7 +120,7 @@ jobs:
           #!/bin/bash
           set -e
           grep -v '^PRETTY_NAME=' /etc/os-release > /tmp/os-release.tmp 2>/dev/null || true
-          printf 'PRETTY_NAME="%s"\n' 'Mustafa Factory Linux Glas-Edition' >> /tmp/os-release.tmp
+          printf 'PRETTY_NAME="%s"\n' 'Mustafa Ultimate OS' >> /tmp/os-release.tmp
           cat /tmp/os-release.tmp > /etc/os-release
           rm -f /tmp/os-release.tmp
           if command -v dconf >/dev/null 2>&1; then
@@ -155,7 +155,7 @@ jobs:
             sleep 5
           done
 
-          for pkg in firefox-esr notepadqq kamoso gwenview konsole kcalc korganizer kweather conky-all git curl task-kde-desktop sddm dolphin calamares calamares-settings-debian flatpak plasma-discover-backend-flatpak firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
+          for pkg in plasma-desktop latte-dock firefox-esr vlc steam-installer htop neofetch git curl task-kde-desktop sddm konsole dolphin calamares calamares-settings-debian flatpak plasma-discover-backend-flatpak firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
             if apt-cache show "$pkg" 2>/dev/null | grep -q "^Package:"; then
               echo "$pkg" >> config/package-lists/mustafa-custom.list.chroot
             else
@@ -169,7 +169,7 @@ jobs:
       - name: Bootfähige Hybrid-ISO wird gebaut
         run: |
           if [ -f custom-source/base.iso ]; then
-            mv custom-source/base.iso "dist/mustafa-factory-linux-glas-edition.iso"
+            mv custom-source/base.iso "dist/mustafa-ultimate-os.iso"
           elif [ -f custom-source/repo/build.sh ]; then
             echo "Führe benutzerdefiniertes Basis-Skript aus..."
             bash custom-source/repo/build.sh
@@ -180,7 +180,7 @@ jobs:
           lb build
           ISO_PATH=$(find /build/iso-build -maxdepth 2 -name "*.iso" | head -n 1)
           test -n "$ISO_PATH"
-          mv "$ISO_PATH" "/build/dist/mustafa-factory-linux-glas-edition.iso"
+          mv "$ISO_PATH" "/build/dist/mustafa-ultimate-os.iso"
           lb clean --purge || true
           EOF
             docker run --rm --privileged -v "$PWD:/build" debian:bookworm bash /build/build-debian.sh
@@ -193,19 +193,19 @@ jobs:
           if [ -z "$ISO_PATH" ]; then
             ISO_PATH=$(find . -maxdepth 3 -name "*.iso" | head -n 1)
             test -n "$ISO_PATH"
-            mv "$ISO_PATH" "dist/mustafa-factory-linux-glas-edition.iso"
+            mv "$ISO_PATH" "dist/mustafa-ultimate-os.iso"
           fi
-          test -s "dist/mustafa-factory-linux-glas-edition.iso"
-          sha256sum "dist/mustafa-factory-linux-glas-edition.iso" > "dist/mustafa-factory-linux-glas-edition.iso.sha256"
+          test -s "dist/mustafa-ultimate-os.iso"
+          sha256sum "dist/mustafa-ultimate-os.iso" > "dist/mustafa-ultimate-os.iso.sha256"
           ls -lh dist/
 
       - name: Fertige ISO-Datei als Artifact hochladen
         uses: actions/upload-artifact@v4
         with:
-          name: mustafa-factory-linux-glas-edition-iso
+          name: mustafa-ultimate-os-iso
           path: |
-            dist/mustafa-factory-linux-glas-edition.iso
-            dist/mustafa-factory-linux-glas-edition.iso.sha256
+            dist/mustafa-ultimate-os.iso
+            dist/mustafa-ultimate-os.iso.sha256
           retention-days: 14
           if-no-files-found: error
 
@@ -228,7 +228,7 @@ jobs:
             WAIT_BOOT=35
           fi
 
-          ISO_FILE="dist/mustafa-factory-linux-glas-edition.iso"
+          ISO_FILE="dist/mustafa-ultimate-os.iso"
           ISO_SIZE=$(du -h "$ISO_FILE" | cut -f1)
 
           if command -v qemu-system-x86_64 >/dev/null 2>&1; then
@@ -265,10 +265,10 @@ jobs:
           fi
 
           {
-            echo "QEMU Live-Boot-Bericht – Mustafa Factory Linux Glas-Edition"
+            echo "QEMU Live-Boot-Bericht – Mustafa Ultimate OS"
             echo "================================================"
             echo "Basis-System: mustafa-factory-basic"
-            echo "ISO-Datei: mustafa-factory-linux-glas-edition.iso ($ISO_SIZE)"
+            echo "ISO-Datei: mustafa-ultimate-os.iso ($ISO_SIZE)"
             echo "QEMU-Modus: $MODE_LABEL"
             echo "Erfasste Screenshots:"
             ls -lh qemu-out/*.png 2>/dev/null || echo "Keine PNG-Screenshots erzeugt"
@@ -281,7 +281,7 @@ jobs:
       - name: QEMU-Screenshots & Boot-Bericht hochladen
         uses: actions/upload-artifact@v4
         with:
-          name: mustafa-factory-linux-glas-edition-qemu-screenshots
+          name: mustafa-ultimate-os-qemu-screenshots
           path: qemu-out/
           retention-days: 14
           if-no-files-found: warn
@@ -295,7 +295,7 @@ jobs:
             RELEASE_TAG="${RELEASE_TAG}-r$(date -u +%H%M%S)"
           fi
 
-          ISO_FILE="dist/mustafa-factory-linux-glas-edition.iso"
+          ISO_FILE="dist/mustafa-ultimate-os.iso"
           ISO_BYTES=$(stat -c%s "$ISO_FILE")
           MAX_ASSET_BYTES=2100000000
           FILES=()
@@ -305,31 +305,31 @@ jobs:
             FILES+=( "$ISO_FILE" )
           else
             echo "ISO ist $ISO_BYTES Bytes gross (>= 2 GB GitHub-Release-Limit) – teile sauber in 1900M-Teile fuer das Release auf..."
-            rm -f "dist/mustafa-factory-linux-glas-edition.iso.part-"* "dist/README-ZUSAMMENFUEGEN.txt"
-            split -b 1900M -d --additional-suffix=.part "$ISO_FILE" "dist/mustafa-factory-linux-glas-edition.iso.part-"
-            for part in "dist/mustafa-factory-linux-glas-edition.iso.part-"*; do
+            rm -f "dist/mustafa-ultimate-os.iso.part-"* "dist/README-ZUSAMMENFUEGEN.txt"
+            split -b 1900M -d --additional-suffix=.part "$ISO_FILE" "dist/mustafa-ultimate-os.iso.part-"
+            for part in "dist/mustafa-ultimate-os.iso.part-"*; do
               if [ -f "$part" ]; then
                 FILES+=( "$part" )
               fi
             done
             printf '%s\n' \
-              "Diese Linux-ISO (mustafa-factory-linux-glas-edition.iso) war groesser als das 2-GB-Dateilimit pro Datei bei GitHub Releases." \
+              "Diese Linux-ISO (mustafa-ultimate-os.iso) war groesser als das 2-GB-Dateilimit pro Datei bei GitHub Releases." \
               "Lade alle .part-Dateien in denselben Ordner herunter und fuege sie wieder zu einer ISO zusammen:" \
               "" \
               "Windows (Eingabeaufforderung / cmd):" \
-              "  copy /b mustafa-factory-linux-glas-edition.iso.part-* mustafa-factory-linux-glas-edition.iso" \
+              "  copy /b mustafa-ultimate-os.iso.part-* mustafa-ultimate-os.iso" \
               "" \
               "Linux / macOS (Terminal):" \
-              "  cat mustafa-factory-linux-glas-edition.iso.part-* > mustafa-factory-linux-glas-edition.iso" \
+              "  cat mustafa-ultimate-os.iso.part-* > mustafa-ultimate-os.iso" \
               "" \
-              "Tipp: Die vollstaendige ungeteilte Einzel-ISO findest du ausserdem direkt im GitHub-Actions-Artifact (mustafa-factory-linux-glas-edition-iso.zip)." \
+              "Tipp: Die vollstaendige ungeteilte Einzel-ISO findest du ausserdem direkt im GitHub-Actions-Artifact (mustafa-ultimate-os-iso.zip)." \
               > "dist/README-ZUSAMMENFUEGEN.txt"
             FILES+=( "dist/README-ZUSAMMENFUEGEN.txt" )
             RELEASE_EXTRA_NOTE=" Hinweis: ISO > 2 GB – daher im Release in .part-Teile gesplittet (ungeteilte Einzel-ISO liegt im Artifact)."
           fi
 
-          if [ -f "dist/mustafa-factory-linux-glas-edition.iso.sha256" ]; then
-            FILES+=( "dist/mustafa-factory-linux-glas-edition.iso.sha256" )
+          if [ -f "dist/mustafa-ultimate-os.iso.sha256" ]; then
+            FILES+=( "dist/mustafa-ultimate-os.iso.sha256" )
           fi
           if [ -f qemu-out/boot-system.png ]; then
             FILES+=( "qemu-out/boot-system.png" )
@@ -342,7 +342,7 @@ jobs:
           fi
 
           gh release create "$RELEASE_TAG" "${FILES[@]}" \
-            --title "Mustafa Factory Linux Glas-Edition ($RELEASE_TAG)" \
+            --title "Mustafa Ultimate OS ($RELEASE_TAG)" \
             --notes "Automatisch gebaut mit **Mustafa Factory Linux Builder** (Basis: mustafa-factory-basic, Desktop: kde).${RELEASE_EXTRA_NOTE}"
 
-          rm -f "dist/mustafa-factory-linux-glas-edition.iso.part-"* "dist/README-ZUSAMMENFUEGEN.txt"
+          rm -f "dist/mustafa-ultimate-os.iso.part-"* "dist/README-ZUSAMMENFUEGEN.txt"
