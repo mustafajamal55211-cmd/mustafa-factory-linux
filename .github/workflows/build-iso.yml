@@ -133,7 +133,7 @@ jobs:
             flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
           fi
           if id -u "mustafa" >/dev/null 2>&1; then
-            printf '%s:%s\n' 'mustafa' 'Qasja55nadeem' | chpasswd || true
+            printf '%s:%s\n' 'mustafa' 'live' | chpasswd || true
           fi
           if [ -n "" ]; then
             echo "" | base64 -d > /tmp/user-post.sh
@@ -155,7 +155,7 @@ jobs:
             sleep 5
           done
 
-          for pkg in task-kde-desktop firefox-esr vlc steam-installer git curl htop neofetch sddm konsole dolphin calamares calamares-settings-debian flatpak plasma-discover-backend-flatpak firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
+          for pkg in firefox-esr vlc steam-installer discord git curl htop neofetch gimp bleachbit task-kde-desktop sddm konsole dolphin calamares calamares-settings-debian flatpak plasma-discover-backend-flatpak firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
             if apt-cache show "$pkg" 2>/dev/null | grep -q "^Package:"; then
               echo "$pkg" >> config/package-lists/mustafa-custom.list.chroot
             else
