@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-iso:
-    name: Linux ISO bauen (mustafa-ultra-os)
+    name: Linux ISO bauen (mustafa-os-ultimate-edition)
     runs-on: ubuntu-latest
     timeout-minutes: 120
 
@@ -74,8 +74,8 @@ jobs:
             --mirror-chroot-security "http://security.debian.org/debian-security/" \
             --debian-installer false \
             --memtest none \
-            --iso-application "mustafa-ultra-os" \
-            --iso-volume "MUSTAFA_ULTRA_OS" \
+            --iso-application "mustafa-os-ultimate-edition" \
+            --iso-volume "MUSTAFA_OS_ULTIM" \
             --bootappend-live "boot=live components username=mustafa hostname=mustafa-linux locales=de_DE.UTF-8 keyboard-layouts=de quiet splash"
 
           mkdir -p config/package-lists config/includes.chroot/etc config/hooks/live
@@ -86,7 +86,7 @@ jobs:
           mkdir -p "config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml"
           mkdir -p "config/includes.chroot/etc/dconf/profile" "config/includes.chroot/etc/dconf/db/local.d"
           mkdir -p "config/includes.chroot/etc/xdg/autostart" "config/includes.chroot/usr/local/bin"
-          echo "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiPgoKICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iODAiIGhlaWdodD0iODAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8cGF0aCBkPSJNIDgwIDAgTCAwIDAgMCA4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utb3BhY2l0eT0iMC4xNiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDwvcGF0dGVybj4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjUwJSIgY3k9IjQ1JSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzNiODJmNiIgc3RvcC1vcGFjaXR5PSIwLjM0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2MDkxMSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSIjMDYwOTExIi8+CiAgPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNncmlkKSIvPgogIDxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8Y2lyY2xlIGN4PSI5NjAiIGN5PSI0OTAiIHI9IjE4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utb3BhY2l0eT0iMC4yNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iOTYwIiB5PSI0OTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1OCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2Y4ZmFmYyIgbGV0dGVyLXNwYWNpbmc9IjEiPk11c3RhZmEgVWx0cmEgT1M8L3RleHQ+CiAgPHRleHQgeD0iOTYwIiB5PSI1NDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2Fucywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzk0YTNiOCIgbGV0dGVyLXNwYWNpbmc9IjMiPk1VU1RBRkEgRkFDVE9SWSBMSU5VWDwvdGV4dD4KPC9zdmc+" | base64 -d > "config/includes.chroot/usr/share/backgrounds/mustafa-wallpaper.svg"
+          echo "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiPgoKICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmdHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzA2MDkxMSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzBjMTMyMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzYjgyZjYiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ib3JiMSIgY3g9IjI1JSIgY3k9IjMwJSIgcj0iNDUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzNiODJmNiIgc3RvcC1vcGFjaXR5PSIwLjQ4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzNiODJmNiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJvcmIyIiBjeD0iNzglIiBjeT0iNzIlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjOGI1Y2Y2IiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOGI1Y2Y2IiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9InVybCgjYmdHcmFkKSIvPgogIDxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9InVybCgjb3JiMSkiLz4KICA8cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI29yYjIpIi8+CiAgPHBhdGggZD0iTTAsNzYwIEM0MjAsNjIwIDk2MCw4ODAgMTkyMCw2ODAgTDE5MjAsMTA4MCBMMCwxMDgwIFoiIGZpbGw9IiMzYjgyZjYiIGZpbGwtb3BhY2l0eT0iMC4xNCIvPgogIDxjaXJjbGUgY3g9Ijk2MCIgY3k9IjQ5MCIgcj0iMTgwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzYjgyZjYiIHN0cm9rZS1vcGFjaXR5PSIwLjI1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI5NjAiIHk9IjQ5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjU4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZjhmYWZjIiBsZXR0ZXItc3BhY2luZz0iMSI+TXVzdGFmYSBPUyBVbHRpbWF0ZSBFZGl0aW9uPC90ZXh0PgogIDx0ZXh0IHg9Ijk2MCIgeT0iNTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM5NGEzYjgiIGxldHRlci1zcGFjaW5nPSIzIj5NVVNUQUZBIEZBQ1RPUlkgTElOVVg8L3RleHQ+Cjwvc3ZnPg==" | base64 -d > "config/includes.chroot/usr/share/backgrounds/mustafa-wallpaper.svg"
           if [ -f "/build/.github/assets/wallpaper.png" ]; then
             cp "/build/.github/assets/wallpaper.png" "config/includes.chroot/usr/share/backgrounds/mustafa-wallpaper.png"
           elif command -v rsvg-convert >/dev/null 2>&1; then
@@ -120,7 +120,7 @@ jobs:
           #!/bin/bash
           set -e
           grep -v '^PRETTY_NAME=' /etc/os-release > /tmp/os-release.tmp 2>/dev/null || true
-          printf 'PRETTY_NAME="%s"\n' 'Mustafa Ultra OS' >> /tmp/os-release.tmp
+          printf 'PRETTY_NAME="%s"\n' 'Mustafa OS Ultimate Edition' >> /tmp/os-release.tmp
           cat /tmp/os-release.tmp > /etc/os-release
           rm -f /tmp/os-release.tmp
           if command -v dconf >/dev/null 2>&1; then
@@ -144,32 +144,61 @@ jobs:
           HOOK_EOF
           chmod +x config/hooks/live/99-mustafa-custom.hook.chroot
 
-          # Wunsch-, Desktop- und Treiberpakete gegen Debian-Repository validieren
+          # Wunsch-, Desktop- und Treiberpakete inkl. i386-Multiarch (Steam/Wine) konfliktsicher im Chroot installieren
           rm -f config/package-lists/mustafa-custom.list.chroot
-          touch config/package-lists/mustafa-custom.list.chroot
-          cat <<'APT_CHK' > /etc/apt/sources.list.d/bookworm-check.list
-          deb http://deb.debian.org/debian/ bookworm main contrib non-free non-free-firmware
-          APT_CHK
+          cat <<'PKG_HOOK_EOF' > config/hooks/live/50-mustafa-packages.hook.chroot
+          #!/usr/bin/env bash
+          set -uo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+
+          dpkg --add-architecture i386 || true
+          echo steam steam/question select "I AGREE" | debconf-set-selections || true
+          echo steam steam/license note '' | debconf-set-selections || true
+
           for attempt in 1 2 3; do
-            if apt-get update -y >/dev/null 2>&1; then break; fi
+            if apt-get update -y; then break; fi
+            echo "apt-get update fehlgeschlagen (Versuch $attempt/3), warte 5s..."
             sleep 5
           done
 
-          for pkg in task-kde-desktop firefox-esr vlc steam-installer git curl htop neofetch sddm konsole dolphin calamares calamares-settings-debian flatpak plasma-discover-backend-flatpak firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
+          CANDIDATES="kde-standard firefox-esr latte-dock kvantum git curl vlc htop neofetch task-kde-desktop sddm konsole dolphin calamares calamares-settings-debian flatpak plasma-discover-backend-flatpak firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux"
+          VALID_PKGS=""
+          for pkg in $CANDIDATES; do
             if apt-cache show "$pkg" 2>/dev/null | grep -q "^Package:"; then
-              echo "$pkg" >> config/package-lists/mustafa-custom.list.chroot
+              VALID_PKGS="$VALID_PKGS $pkg"
             else
               echo "Hinweis: Paket '$pkg' ist in Debian Bookworm nicht vorhanden und wird übersprungen."
             fi
           done
-          rm -f /etc/apt/sources.list.d/bookworm-check.list
+
+          if [ -n "$VALID_PKGS" ]; then
+            apt-get install -y --no-install-recommends \
+              -o Dpkg::Options::="--force-confdef" \
+              -o Dpkg::Options::="--force-confold" \
+              $VALID_PKGS || {
+              echo "Hinweis: Sammel-Installation hatte Paketkonflikte – installiere Pakete einzeln..."
+              for p in $VALID_PKGS; do
+                apt-get install -y --no-install-recommends \
+                  -o Dpkg::Options::="--force-confdef" \
+                  -o Dpkg::Options::="--force-confold" \
+                  "$p" || {
+                  echo "Hinweis: Überspringe inkompatibles Paket '$p'."
+                  apt-get install -f -y >/dev/null 2>&1 || true
+                }
+              done
+            }
+          fi
+
+          apt-get clean || true
+          PKG_HOOK_EOF
+          chmod +x config/hooks/live/50-mustafa-packages.hook.chroot
           EOF
           chmod +x build-debian.sh
 
       - name: Bootfähige Hybrid-ISO wird gebaut
         run: |
           if [ -f custom-source/base.iso ]; then
-            mv custom-source/base.iso "dist/mustafa-ultra-os.iso"
+            mv custom-source/base.iso "dist/mustafa-os-ultimate-edition.iso"
           elif [ -f custom-source/repo/build.sh ]; then
             echo "Führe benutzerdefiniertes Basis-Skript aus..."
             bash custom-source/repo/build.sh
@@ -180,7 +209,7 @@ jobs:
           lb build
           ISO_PATH=$(find /build/iso-build -maxdepth 2 -name "*.iso" | head -n 1)
           test -n "$ISO_PATH"
-          mv "$ISO_PATH" "/build/dist/mustafa-ultra-os.iso"
+          mv "$ISO_PATH" "/build/dist/mustafa-os-ultimate-edition.iso"
           lb clean --purge || true
           EOF
             docker run --rm --privileged -v "$PWD:/build" debian:bookworm bash /build/build-debian.sh
@@ -193,19 +222,19 @@ jobs:
           if [ -z "$ISO_PATH" ]; then
             ISO_PATH=$(find . -maxdepth 3 -name "*.iso" | head -n 1)
             test -n "$ISO_PATH"
-            mv "$ISO_PATH" "dist/mustafa-ultra-os.iso"
+            mv "$ISO_PATH" "dist/mustafa-os-ultimate-edition.iso"
           fi
-          test -s "dist/mustafa-ultra-os.iso"
-          sha256sum "dist/mustafa-ultra-os.iso" > "dist/mustafa-ultra-os.iso.sha256"
+          test -s "dist/mustafa-os-ultimate-edition.iso"
+          sha256sum "dist/mustafa-os-ultimate-edition.iso" > "dist/mustafa-os-ultimate-edition.iso.sha256"
           ls -lh dist/
 
       - name: Fertige ISO-Datei als Artifact hochladen
         uses: actions/upload-artifact@v4
         with:
-          name: mustafa-ultra-os-iso
+          name: mustafa-os-ultimate-edition-iso
           path: |
-            dist/mustafa-ultra-os.iso
-            dist/mustafa-ultra-os.iso.sha256
+            dist/mustafa-os-ultimate-edition.iso
+            dist/mustafa-os-ultimate-edition.iso.sha256
           retention-days: 14
           if-no-files-found: error
 
@@ -228,7 +257,7 @@ jobs:
             WAIT_BOOT=35
           fi
 
-          ISO_FILE="dist/mustafa-ultra-os.iso"
+          ISO_FILE="dist/mustafa-os-ultimate-edition.iso"
           ISO_SIZE=$(du -h "$ISO_FILE" | cut -f1)
 
           if command -v qemu-system-x86_64 >/dev/null 2>&1; then
@@ -265,10 +294,10 @@ jobs:
           fi
 
           {
-            echo "QEMU Live-Boot-Bericht – Mustafa Ultra OS"
+            echo "QEMU Live-Boot-Bericht – Mustafa OS Ultimate Edition"
             echo "================================================"
             echo "Basis-System: mustafa-factory-basic"
-            echo "ISO-Datei: mustafa-ultra-os.iso ($ISO_SIZE)"
+            echo "ISO-Datei: mustafa-os-ultimate-edition.iso ($ISO_SIZE)"
             echo "QEMU-Modus: $MODE_LABEL"
             echo "Erfasste Screenshots:"
             ls -lh qemu-out/*.png 2>/dev/null || echo "Keine PNG-Screenshots erzeugt"
@@ -281,7 +310,7 @@ jobs:
       - name: QEMU-Screenshots & Boot-Bericht hochladen
         uses: actions/upload-artifact@v4
         with:
-          name: mustafa-ultra-os-qemu-screenshots
+          name: mustafa-os-ultimate-edition-qemu-screenshots
           path: qemu-out/
           retention-days: 14
           if-no-files-found: warn
@@ -295,7 +324,7 @@ jobs:
             RELEASE_TAG="${RELEASE_TAG}-r$(date -u +%H%M%S)"
           fi
 
-          ISO_FILE="dist/mustafa-ultra-os.iso"
+          ISO_FILE="dist/mustafa-os-ultimate-edition.iso"
           ISO_BYTES=$(stat -c%s "$ISO_FILE")
           MAX_ASSET_BYTES=2100000000
           FILES=()
@@ -305,31 +334,31 @@ jobs:
             FILES+=( "$ISO_FILE" )
           else
             echo "ISO ist $ISO_BYTES Bytes gross (>= 2 GB GitHub-Release-Limit) – teile sauber in 1900M-Teile fuer das Release auf..."
-            rm -f "dist/mustafa-ultra-os.iso.part-"* "dist/README-ZUSAMMENFUEGEN.txt"
-            split -b 1900M -d --additional-suffix=.part "$ISO_FILE" "dist/mustafa-ultra-os.iso.part-"
-            for part in "dist/mustafa-ultra-os.iso.part-"*; do
+            rm -f "dist/mustafa-os-ultimate-edition.iso.part-"* "dist/README-ZUSAMMENFUEGEN.txt"
+            split -b 1900M -d --additional-suffix=.part "$ISO_FILE" "dist/mustafa-os-ultimate-edition.iso.part-"
+            for part in "dist/mustafa-os-ultimate-edition.iso.part-"*; do
               if [ -f "$part" ]; then
                 FILES+=( "$part" )
               fi
             done
             printf '%s\n' \
-              "Diese Linux-ISO (mustafa-ultra-os.iso) war groesser als das 2-GB-Dateilimit pro Datei bei GitHub Releases." \
+              "Diese Linux-ISO (mustafa-os-ultimate-edition.iso) war groesser als das 2-GB-Dateilimit pro Datei bei GitHub Releases." \
               "Lade alle .part-Dateien in denselben Ordner herunter und fuege sie wieder zu einer ISO zusammen:" \
               "" \
               "Windows (Eingabeaufforderung / cmd):" \
-              "  copy /b mustafa-ultra-os.iso.part-* mustafa-ultra-os.iso" \
+              "  copy /b mustafa-os-ultimate-edition.iso.part-* mustafa-os-ultimate-edition.iso" \
               "" \
               "Linux / macOS (Terminal):" \
-              "  cat mustafa-ultra-os.iso.part-* > mustafa-ultra-os.iso" \
+              "  cat mustafa-os-ultimate-edition.iso.part-* > mustafa-os-ultimate-edition.iso" \
               "" \
-              "Tipp: Die vollstaendige ungeteilte Einzel-ISO findest du ausserdem direkt im GitHub-Actions-Artifact (mustafa-ultra-os-iso.zip)." \
+              "Tipp: Die vollstaendige ungeteilte Einzel-ISO findest du ausserdem direkt im GitHub-Actions-Artifact (mustafa-os-ultimate-edition-iso.zip)." \
               > "dist/README-ZUSAMMENFUEGEN.txt"
             FILES+=( "dist/README-ZUSAMMENFUEGEN.txt" )
             RELEASE_EXTRA_NOTE=" Hinweis: ISO > 2 GB – daher im Release in .part-Teile gesplittet (ungeteilte Einzel-ISO liegt im Artifact)."
           fi
 
-          if [ -f "dist/mustafa-ultra-os.iso.sha256" ]; then
-            FILES+=( "dist/mustafa-ultra-os.iso.sha256" )
+          if [ -f "dist/mustafa-os-ultimate-edition.iso.sha256" ]; then
+            FILES+=( "dist/mustafa-os-ultimate-edition.iso.sha256" )
           fi
           if [ -f qemu-out/boot-system.png ]; then
             FILES+=( "qemu-out/boot-system.png" )
@@ -342,7 +371,7 @@ jobs:
           fi
 
           gh release create "$RELEASE_TAG" "${FILES[@]}" \
-            --title "Mustafa Ultra OS ($RELEASE_TAG)" \
+            --title "Mustafa OS Ultimate Edition ($RELEASE_TAG)" \
             --notes "Automatisch gebaut mit **Mustafa Factory Linux Builder** (Basis: mustafa-factory-basic, Desktop: kde).${RELEASE_EXTRA_NOTE}"
 
-          rm -f "dist/mustafa-ultra-os.iso.part-"* "dist/README-ZUSAMMENFUEGEN.txt"
+          rm -f "dist/mustafa-os-ultimate-edition.iso.part-"* "dist/README-ZUSAMMENFUEGEN.txt"
