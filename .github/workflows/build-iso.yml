@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-iso:
-    name: Linux ISO bauen (mustafa-factory-linux)
+    name: Linux ISO bauen (mustafaos-eternity-infinity-diamond-edition)
     runs-on: ubuntu-latest
     timeout-minutes: 120
 
@@ -69,8 +69,8 @@ jobs:
             --mirror-chroot-security "http://security.debian.org/debian-security/" \
             --debian-installer false \
             --memtest none \
-            --iso-application "mustafa-factory-linux" \
-            --iso-volume "MUSTAFA_FACTORY_" \
+            --iso-application "mustafaos-eternity-infinity-diamond-edition" \
+            --iso-volume "MUSTAFAOS_ETERNI" \
             --bootappend-live "boot=live components username=mustafa hostname=mustafa-linux locales=de_DE.UTF-8 keyboard-layouts=de quiet splash"
 
           mkdir -p config/package-lists config/includes.chroot/etc config/hooks/live
@@ -114,12 +114,15 @@ jobs:
           cat <<'HOOK_EOF' > config/hooks/live/99-mustafa-custom.hook.chroot
           #!/bin/bash
           set -e
-          echo "PRETTY_NAME="Mustafa Factory Linux"" >> /etc/os-release || true
+          grep -v '^PRETTY_NAME=' /etc/os-release > /tmp/os-release.tmp 2>/dev/null || true
+          printf 'PRETTY_NAME="%s"\n' 'MustafaOS Eternity (Infinity Diamond Edition)' >> /tmp/os-release.tmp
+          cat /tmp/os-release.tmp > /etc/os-release
+          rm -f /tmp/os-release.tmp
           if command -v flatpak >/dev/null 2>&1; then
             flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
           fi
           if id -u "mustafa" >/dev/null 2>&1; then
-            echo "mustafa:Qasja55nadeem" | chpasswd || true
+            printf '%s:%s\n' 'mustafa' 'Qasja55nadeem' | chpasswd || true
           fi
           if [ -n "" ]; then
             echo "" | base64 -d > /tmp/user-post.sh
@@ -138,7 +141,7 @@ jobs:
           APT_CHK
           apt-get update -y >/dev/null
 
-          for pkg in firefox-esr curl git htop task-xfce-desktop lightdm xfce4-terminal calamares calamares-settings-debian flatpak firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau network-manager wpasupplicant bluez blueman pipewire pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
+          for pkg in plasma-desktop sddm conky-all elisa firefox-esr pipewire network-manager blueman calamares cups ntfs-3g ffmpeg task-kde-desktop konsole dolphin calamares-settings-debian flatpak plasma-discover-backend-flatpak firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-realtek firmware-atheros intel-microcode amd64-microcode nvidia-driver mesa-vulkan-drivers xserver-xorg-video-amdgpu xserver-xorg-video-nouveau wpasupplicant bluez pipewire-pulse wireplumber alsa-utils grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin shim-signed xorriso isolinux; do
             if apt-cache show "$pkg" >/dev/null 2>&1; then
               echo "$pkg" >> config/package-lists/mustafa-custom.list.chroot
             else
@@ -152,7 +155,7 @@ jobs:
       - name: Bootfähige Hybrid-ISO wird gebaut
         run: |
           if [ -f custom-source/base.iso ]; then
-            cp custom-source/base.iso "dist/mustafa-factory-linux.iso"
+            cp custom-source/base.iso "dist/mustafaos-eternity-infinity-diamond-edition.iso"
           elif [ -f custom-source/repo/build.sh ]; then
             echo "Führe benutzerdefiniertes Basis-Skript aus..."
             bash custom-source/repo/build.sh
@@ -163,7 +166,7 @@ jobs:
           lb build
           ISO_PATH=$(find /build/iso-build -maxdepth 2 -name "*.iso" | head -n 1)
           test -n "$ISO_PATH"
-          cp "$ISO_PATH" "/build/dist/mustafa-factory-linux.iso"
+          cp "$ISO_PATH" "/build/dist/mustafaos-eternity-infinity-diamond-edition.iso"
           lb clean --purge || true
           EOF
             docker run --rm --privileged -v "$PWD:/build" debian:bookworm bash /build/build-debian.sh
@@ -175,19 +178,19 @@ jobs:
           if [ -z "$ISO_PATH" ]; then
             ISO_PATH=$(find . -maxdepth 3 -name "*.iso" | head -n 1)
             test -n "$ISO_PATH"
-            cp "$ISO_PATH" "dist/mustafa-factory-linux.iso"
+            cp "$ISO_PATH" "dist/mustafaos-eternity-infinity-diamond-edition.iso"
           fi
-          test -s "dist/mustafa-factory-linux.iso"
-          sha256sum "dist/mustafa-factory-linux.iso" > "dist/mustafa-factory-linux.iso.sha256"
+          test -s "dist/mustafaos-eternity-infinity-diamond-edition.iso"
+          sha256sum "dist/mustafaos-eternity-infinity-diamond-edition.iso" > "dist/mustafaos-eternity-infinity-diamond-edition.iso.sha256"
           ls -lh dist/
 
       - name: Fertige ISO-Datei als Artifact hochladen
         uses: actions/upload-artifact@v4
         with:
-          name: mustafa-factory-linux-iso
+          name: mustafaos-eternity-infinity-diamond-edition-iso
           path: |
-            dist/mustafa-factory-linux.iso
-            dist/mustafa-factory-linux.iso.sha256
+            dist/mustafaos-eternity-infinity-diamond-edition.iso
+            dist/mustafaos-eternity-infinity-diamond-edition.iso.sha256
           retention-days: 14
           if-no-files-found: error
 
@@ -206,7 +209,7 @@ jobs:
             WAIT_BOOT=35
           fi
 
-          ISO_FILE="dist/mustafa-factory-linux.iso"
+          ISO_FILE="dist/mustafaos-eternity-infinity-diamond-edition.iso"
           ISO_SIZE=$(du -h "$ISO_FILE" | cut -f1)
 
           qemu-system-x86_64 $KVM_ARGS \
@@ -239,10 +242,10 @@ jobs:
           rm -f qemu-out/*.ppm
 
           {
-            echo "QEMU Live-Boot-Bericht – Mustafa Factory Linux"
+            echo "QEMU Live-Boot-Bericht – MustafaOS Eternity (Infinity Diamond Edition)"
             echo "================================================"
             echo "Basis-System: mustafa-factory-basic"
-            echo "ISO-Datei: mustafa-factory-linux.iso ($ISO_SIZE)"
+            echo "ISO-Datei: mustafaos-eternity-infinity-diamond-edition.iso ($ISO_SIZE)"
             echo "QEMU-Modus: $MODE_LABEL"
             echo "Erfasste Screenshots:"
             ls -lh qemu-out/*.png 2>/dev/null || echo "Keine PNG-Screenshots erzeugt"
@@ -255,7 +258,7 @@ jobs:
       - name: QEMU-Screenshots & Boot-Bericht hochladen
         uses: actions/upload-artifact@v4
         with:
-          name: mustafa-factory-linux-qemu-screenshots
+          name: mustafaos-eternity-infinity-diamond-edition-qemu-screenshots
           path: qemu-out/
           retention-days: 14
           if-no-files-found: warn
@@ -265,7 +268,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           RELEASE_TAG="v$(date -u +%Y.%m.%d)-build-${{ github.run_number }}"
-          FILES=( "dist/mustafa-factory-linux.iso" "dist/mustafa-factory-linux.iso.sha256" )
+          FILES=( "dist/mustafaos-eternity-infinity-diamond-edition.iso" "dist/mustafaos-eternity-infinity-diamond-edition.iso.sha256" )
           if [ -f qemu-out/boot-system.png ]; then
             FILES+=( "qemu-out/boot-system.png" )
           fi
@@ -273,5 +276,5 @@ jobs:
             FILES+=( "qemu-out/boot-bootloader.png" )
           fi
           gh release create "$RELEASE_TAG" "${FILES[@]}" \
-            --title "Mustafa Factory Linux ($RELEASE_TAG)" \
-            --notes "Automatisch gebaut mit **Mustafa Factory Linux Builder** (Basis: mustafa-factory-basic, Desktop: xfce)."
+            --title "MustafaOS Eternity (Infinity Diamond Edition) ($RELEASE_TAG)" \
+            --notes "Automatisch gebaut mit **Mustafa Factory Linux Builder** (Basis: mustafa-factory-basic, Desktop: kde)."
